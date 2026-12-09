@@ -1,8 +1,8 @@
 # Dashboard Interactivo: Análisis de Rotación de Personal (IBM HR Analytics)
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](PEGAR_AQUI_TU_URL_DE_STREAMLIT)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://dashboard-rotacion-ibm-hr-13.streamlit.app/)
 
-**Enlace al dashboard publicado:** [Abrir aplicación en Streamlit Community Cloud](PEGAR_AQUI_TU_URL_DE_STREAMLIT)
+**Enlace al dashboard publicado:** [Abrir aplicación en Streamlit Community Cloud]([PEGAR_AQUI_TU_URL_DE_STREAMLIT](https://dashboard-rotacion-ibm-hr-13.streamlit.app/))
 
 ## Descripción del Proyecto
 
@@ -25,5 +25,5 @@ El conjunto de datos reúne información demográfica, salarial, de carga labora
 
 1. Clonar o descargar este repositorio en su equipo local:
    ```bash
-   git clone [https://github.com/TU_USUARIO/TU_REPOSITORIO.git](https://github.com/TU_USUARIO/TU_REPOSITORIO.git)
-   cd TU_REPOSITORIO
+   git clone https://github.com/valvarez1381-beep/dashboard-rotacion-ibm-hr.git
+cd dashboard-rotacion-ibm-hr
