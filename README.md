@@ -1,8 +1,8 @@
 # Dashboard Interactivo: Análisis de Rotación de Personal (IBM HR Analytics)
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](PEGAR_AQUI_TU_URL_DE_STREAMLIT)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://dashboard-rotacion-ibm-hr-13.streamlit.app/)
 
-**Enlace al dashboard publicado:** [Abrir aplicación en Streamlit Community Cloud](PEGAR_AQUI_TU_URL_DE_STREAMLIT)
+**Enlace al dashboard publicado:** [Abrir aplicación en Streamlit Community Cloud](https://dashboard-rotacion-ibm-hr-13.streamlit.app/)
 
 ## Descripción del Proyecto
 
