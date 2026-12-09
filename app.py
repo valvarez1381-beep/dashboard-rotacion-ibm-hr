@@ -21,11 +21,11 @@ def cargar_datos():
 
 df = cargar_datos()
 
-st.title("Análisis de Rotación de Personal (IBM HR Analytics)")
+st.title("Análisis de Rotación de Personal en la Organización")
 st.markdown("Herramienta interactiva para explorar factores asociados a la salida de colaboradores y apoyar decisiones de retención.")
 
 # --- INDICADORES GLOBALES DE REFERENCIA ---
-st.subheader("Panorama General de la Organización (Sin filtros)")
+st.subheader("Panorama General de Toda la Organización")
 g1, g2, g3 = st.columns(3)
 g1.metric("Plantilla Total Analizada", f"{len(df):,} colaboradores")
 g2.metric("Tasa Global de Rotación", f"{(df['Attrition'].eq('Yes').mean() * 100):.1f}%", f"{int(df['Attrition'].eq('Yes').sum())} salidas")
@@ -43,7 +43,7 @@ with st.sidebar:
     )
     min_sal, max_sal = int(df["MonthlyIncome"].min()), int(df["MonthlyIncome"].max())
     rango_salario = st.slider(
-        "Rango de ingreso mensual (USD):",
+        "Rango de ingreso mensual en dólares:",
         min_value=min_sal,
         max_value=max_sal,
         value=(min_sal, max_sal)
@@ -55,14 +55,14 @@ df_filtrado = df[
 ].copy()
 
 # --- SECCIÓN 1: EXPLORACIÓN DE DATOS ---
-st.header("1. Exploración de Datos (Segmento Filtrado)")
+st.header("1. Exploración de Datos del Grupo Seleccionado")
 
 if df_filtrado.empty:
     st.warning("No hay registros que coincidan con los filtros seleccionados. Ajusta los criterios en el panel lateral.")
     st.stop()
 
 col1, col2, col3 = st.columns(3)
-col1.metric("Empleados en el Segmento", f"{len(df_filtrado):,}")
+col1.metric("Empleados en el Grupo", f"{len(df_filtrado):,}")
 col2.metric("Ingreso Mensual Promedio", f"${df_filtrado['MonthlyIncome'].mean():,.0f}")
 col3.metric("Desviación Estándar Salarial", f"${df_filtrado['MonthlyIncome'].std():,.0f}")
 
@@ -82,7 +82,7 @@ st.dataframe(
 )
 
 # --- SECCIÓN 2: VISUALIZACIONES ---
-st.header("2. Panorama Visual de la Rotación (Segmento Filtrado)")
+st.header("2. Panorama Visual de la Rotación")
 col_graf1, col_graf2 = st.columns(2)
 
 with col_graf1:
@@ -125,7 +125,7 @@ with col_graf2:
         ax2.bar_label(container, fmt="$%.0f", padding=3, fontsize=9, weight="bold")
     ax2.set_title("Salario Mensual Promedio según Permanencia", fontsize=12, weight="bold")
     ax2.set_xlabel("Departamento")
-    ax2.set_ylabel("Ingreso Mensual Promedio (USD)")
+    ax2.set_ylabel("Ingreso Mensual Promedio en USD")
     ax2.set_ylim(0, df_filtrado["MonthlyIncome"].max() * 1.18)
     ax2.legend(title="Situación Laboral")
     plt.xticks(rotation=15)
@@ -147,7 +147,7 @@ sns.scatterplot(
 )
 ax3.set_title("Experiencia Laboral vs. Ingreso Mensual", fontsize=12, weight="bold")
 ax3.set_xlabel("Años Totales de Experiencia Laboral")
-ax3.set_ylabel("Ingreso Mensual (USD)")
+ax3.set_ylabel("Ingreso Mensual en USD")
 handles, labels = ax3.get_legend_handles_labels()
 ax3.legend(handles, ["Permanece" if l == "No" else "Renuncia" for l in labels], title="Situación")
 plt.tight_layout()
@@ -165,60 +165,60 @@ if len(ingresos_permanecen) > 1 and len(ingresos_renuncian) > 1:
 
     col_stat1, col_stat2 = st.columns(2)
     col_stat1.metric("Brecha Salarial Promedio", f"${dif_promedios:,.0f} USD")
-    col_stat2.metric("Evidencia Estadística", "Diferencia significativa" if p_valor < 0.05 else "No concluyente")
+    col_stat2.metric("Respaldo de los Datos", "Diferencia consistente" if p_valor < 0.05 else "Diferencia no concluyente")
 
     if p_valor < 0.05:
         st.success(
             f"En el grupo seleccionado, quienes renuncian ganan en promedio ${dif_promedios:,.0f} USD menos que quienes permanecen. "
-            "Los resultados muestran una diferencia salarial estadísticamente significativa entre ambos grupos, "
-            "lo que constituye una señal de alerta que merece examinarse junto con factores como la carga de horas extras y el nivel del cargo."
+            "Esta brecha salarial es marcada y consistente en los datos, por lo que va más allá de una simple variación casual "
+            "y constituye una señal de alerta que merece revisarse junto con factores como la carga de horas extras y el nivel del cargo."
         )
     else:
         st.info(
             "En este subgrupo filtrado, la diferencia salarial observada entre quienes se quedan y quienes se van no es lo suficientemente marcada como para descartar que ocurra por variación normal de los datos."
         )
 else:
-    st.warning("Se requieren al menos 2 registros en cada grupo (Permanecen y Renuncian) para comparar los promedios salariales.")
+    st.warning("Se requieren al menos 2 registros en cada grupo para comparar los promedios salariales.")
 
 # --- SECCIÓN 4: NARRATIVA ANALÍTICA PARA AUDIENCIA NO TÉCNICA (COMPONENTE 2) ---
 st.divider()
-st.header("4. Hallazgos y Recomendaciones para la Dirección (Panorama Global)")
-st.caption("Nota: Esta sección resume los hallazgos globales del estudio sobre los 1.470 colaboradores de la organización, de manera independiente a los filtros aplicados arriba.")
+st.header("4. Hallazgos y Recomendaciones para la Dirección")
+st.caption("Nota: Esta sección resume los resultados globales de toda la plantilla de 1.470 colaboradores, de manera independiente a los filtros aplicados arriba.")
 
 st.markdown("""
 ### ¿Qué analicé?
-Se revisó la información laboral, salarial y de trayectoria de **1.470 colaboradores** de la organización (proveniente de una base de referencia de IBM sobre gestión del talento humano) con el propósito de identificar qué condiciones comparten las personas que deciden abandonar la empresa frente a quienes permanecen en ella. El estudio abarcó aspectos cotidianos de la vida laboral como el área de trabajo, el cargo desempeñado, el ingreso mensual, los años de experiencia total, la antigüedad en la compañía y la realización de horas extra.
+Se revisó la información laboral, salarial y de trayectoria de **1.470 colaboradores** de la organización, proveniente de una base de referencia sobre gestión del talento humano de IBM, con el propósito de identificar qué condiciones comparten las personas que deciden abandonar la empresa frente a quienes permanecen en ella. El estudio abarcó aspectos cotidianos de la vida laboral como el área de trabajo, el cargo desempeñado, el ingreso mensual, los años de experiencia total, la antigüedad en la compañía y la realización de horas extra.
 
-###¿Qué encontré?
-De manera general, **16 de cada 100 colaboradores** (237 personas, equivalentes al 16,1 %) dejaron la organización, mientras que el 83,9 % restante continuó activo. Al analizar los distintos perfiles de la plantilla, sobresalen tres patrones principales:
+### ¿Qué encontré?
+De manera general, **16 de cada 100 colaboradores** —237 personas, equivalentes al 16,1 % de la plantilla— dejaron la organización, mientras que el 83,9 % restante continuó activo. Al analizar los distintos perfiles del personal, sobresalen tres patrones principales:
 1. **Diferencia en la remuneración:** Quienes renunciaron percibían un ingreso mensual promedio de **$4.787 USD**, cifra notablemente inferior al promedio de **$6.833 USD** de quienes permanecieron en la empresa. Esta brecha salarial se repite en todas las áreas operativas.
 2. **Peso de las horas extra:** Más de la mitad de las personas que abandonaron la compañía (**54 %**) trabajaban horas extra, frente a apenas el **23 %** entre quienes continuaron en sus puestos.
-3. **Vulnerabilidad en cargos operativos y perfiles jóvenes:** La salida de personal se concentra con mayor fuerza en colaboradores jóvenes dentro de sus primeros diez años de carrera profesional y en roles comerciales de entrada, destacando el cargo de *Sales Representative* (Representante de Ventas), donde casi 4 de cada 10 personas (**39,8 %**) se retiraron.
+3. **Vulnerabilidad en cargos operativos y perfiles jóvenes:** La salida de personal se concentra con mayor fuerza en colaboradores jóvenes dentro de sus primeros diez años de carrera profesional y en roles comerciales de entrada, destacando el cargo de **Representante de Ventas**, donde casi 4 de cada 10 personas (**39,8 %**) se retiraron.
 
-###¿Qué significa?
+### ¿Qué significa?
 Estos hallazgos muestran que la rotación no ocurre al azar ni afecta por igual a toda la empresa, sino que aparece estrechamente ligada a la combinación de ingresos bajos, sobrecarga por tiempo suplementario y etapas tempranas de trayectoria laboral. Aunque estos factores no demuestran por sí solos una única causa detrás de cada renuncia individual, su presencia simultánea funciona como una señal clara de desgaste. Mantener esta dinámica implica asumir costos recurrentes de selección y entrenamiento, perder productividad durante la curva de aprendizaje de los nuevos ingresos y sobrecargar aún más a los equipos que permanecen.
 
 ### ¿Qué se recomendaría?
 Con base en la evidencia observada, se sugieren tres acciones concretas para fortalecer la retención del talento:
-1. **Revisar la competitividad salarial en cargos de entrada:** Auditar las escalas de compensación de los puestos operativos y comerciales con mayor fuga (especialmente Representantes de Ventas) para asegurar que sean competitivas frente al mercado.
+1. **Revisar la competitividad salarial en cargos de entrada:** Auditar las escalas de compensación de los puestos operativos y comerciales con mayor fuga, especialmente en Representantes de Ventas, para asegurar que sean competitivas frente al mercado.
 2. **Gestionar y limitar las horas extra:** Establecer alertas tempranas sobre la carga de trabajo y redistribuir tareas en los equipos con alto tiempo suplementario para prevenir el agotamiento del personal.
 3. **Implementar planes de retención temprana:** Diseñar rutas claras de crecimiento, acompañamiento y seguimiento durante los primeros años de vinculación de los colaboradores jóvenes, segmento donde se concentra el mayor riesgo de salida.
 """)
 
-st.subheader("Evidencia Visual de los Hallazgos Principales (Panorama Global)")
+st.subheader("Evidencia Visual de los Hallazgos Principales")
 col_nar1, col_nar2 = st.columns(2)
 
 with col_nar1:
     tabla_ot = pd.crosstab(df["Attrition"], df["OverTime"], normalize="index") * 100
     datos_ot = pd.DataFrame({
         "Situación": ["Permanece en la empresa", "Renuncia a la empresa"],
-        "Con Horas Extra (%)": [tabla_ot.loc["No", "Yes"], tabla_ot.loc["Yes", "Yes"]]
+        "Porcentaje": [tabla_ot.loc["No", "Yes"], tabla_ot.loc["Yes", "Yes"]]
     })
     fig_nar1, ax_nar1 = plt.subplots(figsize=(6, 4.2))
     barras1 = sns.barplot(
         data=datos_ot,
         x="Situación",
-        y="Con Horas Extra (%)",
+        y="Porcentaje",
         hue="Situación",
         palette=["#2E86AB", "#D90429"],
         legend=False,
@@ -228,7 +228,7 @@ with col_nar1:
         ax_nar1.bar_label(c, fmt="%.1f%%", padding=3, fontsize=10, weight="bold")
     ax_nar1.set_title("Porcentaje del Grupo que Trabaja Horas Extra", fontsize=11.5, weight="bold")
     ax_nar1.set_xlabel("")
-    ax_nar1.set_ylabel("Porcentaje de Colaboradores (%)")
+    ax_nar1.set_ylabel("Porcentaje de Colaboradores")
     ax_nar1.set_ylim(0, 68)
     plt.tight_layout()
     st.pyplot(fig_nar1)
@@ -252,7 +252,7 @@ with col_nar2:
     for c in barras2.containers:
         ax_nar2.bar_label(c, fmt="%.1f%%", padding=3, fontsize=8.5, weight="bold")
     ax_nar2.set_title("Tasa de Renuncia por Cargo en la Organización", fontsize=11.5, weight="bold")
-    ax_nar2.set_xlabel("Porcentaje de Renuncia (%)")
+    ax_nar2.set_xlabel("Porcentaje de Renuncia")
     ax_nar2.set_ylabel("")
     ax_nar2.set_xlim(0, 48)
     plt.tight_layout()
