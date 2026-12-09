@@ -25,5 +25,6 @@ El conjunto de datos reúne información demográfica, salarial, de carga labora
 
 1. Clonar o descargar este repositorio en su equipo local:
    ```bash
-   git clone [https://github.com/valvarez1381-beep/dashboard-rotacion-ibm-hr.git](https://github.com/valvarez1381-beep/dashboard-rotacion-ibm-hr.git)
+   git clone https://github.com/valvarez1381-beep/dashboard-rotacion-ibm-hr.git
    cd dashboard-rotacion-ibm-hr
+   ```
